@@ -30,7 +30,7 @@ class StakingController extends Controller
     {
         $memberid = session('MEMBER_ID');
         $result['data'] = MemberDetail::where('memberid', $memberid)->first();
-        $result['sdata'] = PackageDetail::where('memberid', $result['data']['memberid'])
+        $result['sdata'] = PackageDetail::where('masterid', $result['data']['memberid'])
             ->whereIn('package_type', ['Activaction', 'Activation', 'Upgrade Activaction', 'Upgrade Activation'])
             ->orderby('created_at', 'desc')
             ->get();

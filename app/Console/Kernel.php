@@ -10,22 +10,33 @@ class Kernel extends ConsoleKernel
 {
 
     protected $commands = [
-        \App\Console\Commands\DailyIncomeDis::class,
-        \App\Console\Commands\LevelIncomeDis::class,
         \App\Console\Commands\RewardGen::class,
-        \App\Console\Commands\ApproveWithdrawal::class,
         \App\Console\Commands\DaoRecycleIds::class,
+        \App\Console\Commands\BinaryIncomeDis::class,
+        \App\Console\Commands\SingleLegLevelIncomeDis::class,
+        \App\Console\Commands\SingleLegIncome1::class,
+        \App\Console\Commands\SingleLegIncome2::class,
+        \App\Console\Commands\SingleLegIncome3::class,
+        \App\Console\Commands\SingleLegIncome4::class,
+        \App\Console\Commands\DaoIncomeDis::class,
+        \App\Console\Commands\RecoveryIncomeDis::class,
     ];
     /**
      * Define the application's command schedule.
      */
     protected function schedule(Schedule $schedule): void
     {
-        $schedule->command('app:daily-income-dis')->daily();
-        $schedule->command('app:level-income-dis')->daily();
-        $schedule->command('app:reward-gen')->everyFiveMinutes();
-        $schedule->command('app:approve-withdrawal')->everyFiveMinutes();
-        $schedule->command('app:dao-recycle-ids')->everyMinute();
+        
+        $schedule->command('app:single-leg-income-1')->everyFiveMinutes()->withoutOverlapping();
+        $schedule->command('app:single-leg-income-2')->everyFiveMinutes()->withoutOverlapping();
+        $schedule->command('app:single-leg-income-3')->everyFiveMinutes()->withoutOverlapping();
+        $schedule->command('app:single-leg-income-4')->everyFiveMinutes()->withoutOverlapping();
+        $schedule->command('app:single-leg-level-income-dis')->everyFiveMinutes()->withoutOverlapping();
+        $schedule->command('app:reward-gen')->everyFiveMinutes()->withoutOverlapping();
+        $schedule->command('app:dao-recycle-ids')->everyMinute()->withoutOverlapping();
+        $schedule->command('app:binary-income-dis')->daily()->withoutOverlapping();
+        $schedule->command('app:dao-income-dis')->daily()->withoutOverlapping();
+        $schedule->command('app:recovery-income-dis')->daily()->withoutOverlapping();
     }
 
     /**

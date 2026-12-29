@@ -39,7 +39,7 @@
                                                     <th>S.No.</th>
                                                     <th>Date</th>
                                                     <th>Memberid</th>
-                                                    <th>Type</th>
+                                                    <th>Order Id</th>
                                                     <th>Txn Id</th>
                                                     <th>Amount</th>
                                                     <th>Status</th>
@@ -57,22 +57,17 @@
                                                         <td>{{ $i }}</td>
                                                         <td>{{ date('d-m-Y', strtotime($list['created_at'])) }}</td>
                                                         <td>{{ $list['memberid'] }}</td>
-                                                        <td>{{ $list['type'] }}</td>
-                                                        <td>{{ $list['tran_id'] }}</td>
+                                                        <td>{{ $list['orderid'] }}</td>
+                                                        <td>{{ $list['txnid'] }}</td>
 
                                                         <td>$ {{ $list['amount'] }}</td>
                                                         <td>
-                                                            @if ($list['status'] == 'Accepted')
-                                                                <span
-                                                                    class="badge badge-success">{{ $list['status'] }}</span>
-                                                            @elseif ($list['status'] == 'Cancelled')
-                                                                <span
-                                                                    class="badge badge-danger">{{ $list['status'] }}</span>
-                                                            @else
-                                                                <span
-                                                                    class="badge badge-primary">{{ $list['status'] }}</span>
-                                                            @endif
-                                                        </td>
+                                                    @if ($list['status'] == 'Approved')
+                                                        <button class="btn btn-sm btn-success">{{ $list['status'] }}</button>
+                                                    @else
+                                                        <button class="btn btn-sm btn-warning ">{{ $list['status'] }}</button>
+                                                    @endif
+                                                         </td>
                                                     </tr>
                                                     @php
                                                         $i++;

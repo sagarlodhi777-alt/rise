@@ -61,11 +61,11 @@ class AdminController extends Controller
                     'otp' => $otp,
                 ];
                 $user['to'] = $email;
-                // Mail::send('admin.mails.login-mail', $mailData, function ($message) use ($user) {
+                Mail::send('admin.mails.login-mail', $mailData, function ($message) use ($user) {
 
-                //     $message->to($user['to']);
-                //     $message->subject('Rise With Reason Admin Login OTP');
-                // });
+                    $message->to($user['to']);
+                    $message->subject('Rise With Reason Admin Login OTP');
+                });
             }
             session()->flash('OtpMsg', 'Your OTP has been send to admin email');
             return redirect()->back();
@@ -194,11 +194,11 @@ class AdminController extends Controller
                 'password' => $password
             ];
             $user['to'] = $email;
-            // Mail::send('admin.mails.forget-password-mail', $mailData, function ($message) use ($user) {
+            Mail::send('admin.mails.forget-password-mail', $mailData, function ($message) use ($user) {
 
-            //     $message->to($user['to']);
-            //     $message->subject('Rise With Reason Admin Account Password');
-            // });
+                $message->to($user['to']);
+                $message->subject('Rise With Reason Admin Account Password');
+            });
         }
         session()->flash('succMsg', 'Your Account Password has been sent to your registered email.');
         return redirect()->back();

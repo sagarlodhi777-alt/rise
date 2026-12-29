@@ -42,9 +42,10 @@
                                             <th>{{ __('S.No') }}</th>
                                             <th>{{ __('Date') }}</th>
                                             <th>{{ __('Memberid') }}</th>
+                                            <th>{{ __('Master ID') }}</th>
                                             <th>{{ __('Name') }}</th>
                                             <th>{{ __('Package') }}</th>
-                                            <th>{{ __('Package Amount') }}</th>
+                                            
                                             <th>{{ __('Activaction Type') }}</th>
                                             <th>{{ __('Status') }}</th>
                                         </tr>
@@ -58,9 +59,10 @@
                                                 <td>{{ $i }}</td>
                                                 <td>{{ date('d-m-Y', strtotime($list['created_at'])) }}</td>
                                                 <td>{{ $list['memberid'] }}</td>
+                                                <td>{{ $list['masterid'] ?? '-' }}</td>
                                                 <td>{{ getName($list['memberid']) }}</td>
                                                 <td>$ {{ number_format($list['package'], 2) }}</td>
-                                                <td>$ {{ number_format($list['package_value'], 2) }}</td>
+                                                
                                                 <td>{{ $list['package_type'] }}</td>
                                                 <td>
                                                     @if ($list['status'] == 'Active')

@@ -1354,10 +1354,10 @@
                                     <a href="{{ url('member/wallet/wallet-history') }}"
                                         class="side-menu__item">Withdrawal History</a>
                                 </li>
-                                <li class="slide">
+                               <!-- <li class="slide">
                                     <a href="{{ url('/member/wallet/wallet-to-p2p') }}" class="side-menu__item">
                                         Wallet to P2P Transfer</a>
-                                </li>
+                                </li>-->
                                 <li class="slide">
                                     <a href="{{ url('/member/wallet/all-transaction') }}" class="side-menu__item">
                                         Transaction History</a>
@@ -1368,7 +1368,9 @@
                         <!-- End::slide -->
 
                         <!-- Start::slide -->
-                        <li class="slide has-sub">
+
+
+                        <!--<li class="slide has-sub">
                             <a href="javascript:void(0);" class="side-menu__item">
                                 <div class="side-menu__icon mt-1">
                                     <i class="ri ri-p2p-fill mt-2"></i>
@@ -1389,7 +1391,10 @@
                                         History</a>
                                 </li>
                             </ul>
-                        </li>
+                        </li>-->
+
+
+
                         <!-- End::slide -->
 
                         <!-- Start::slide -->

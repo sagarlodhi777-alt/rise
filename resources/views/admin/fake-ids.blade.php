@@ -50,7 +50,7 @@
                             <div class="form-group">
                                 <label>{{ __('Member ID (Sponsor ID)') }}</label>
                                 <input type="text" class="form-control" name="sponsorid" id="sponsorid"
-                                    value="{{ old('sponsorid') }}" placeholder="Enter Member ID (e.g. QRB123456)" required>
+                                    value="{{ old('sponsorid') }}" placeholder="Enter Member ID (e.g. RWR123456)" required>
                                 <span id="memMsg"></span>
                                 @error('sponsorid')
                                     <span class="text-danger">{{ $message }}</span>

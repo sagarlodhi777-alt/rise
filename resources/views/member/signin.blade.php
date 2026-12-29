@@ -73,7 +73,7 @@
                                 <span class="member-auth-info__icon"><i class="ti ti-chart-pie"></i></span>
                                 <span>Income Snapshot</span>
                             </div>
-                            <strong>Track direct, roi, reward and level income in one view.</strong>
+                            <strong>Track dao income, single leg income, binary income, recovery income, reward and level income in one view.</strong>
                         </div>
                         <div class="member-auth-info__card">
                             <div class="member-auth-info__head">

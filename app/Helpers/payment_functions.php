@@ -385,8 +385,8 @@ function getJWttoken()
     curl_setopt($curl, CURLOPT_URL, "https://api.nowpayments.io/v1/auth");
     curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
     $post = array(
-        'email' => 'quantum20dfghj@gmail.com',
-        'password' => 'dfghjk@2026#$#',
+        'email' => 'risewithreson@gmail.com',
+        'password' => 'Sbi@1234',
     );
 
     $post = json_encode($post);
@@ -395,7 +395,7 @@ function getJWttoken()
 
     $headers = array();
     $headers[] = "Content-Type: application/json";
-    $headers[] = "x-api-key: X4HRFC2-86Q41FN-HPYYPQM-Z340BJD";
+    $headers[] = "x-api-key: GBBW9FR-KYNMZHW-P9ZQT3P-CQ3J0N4";
     curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
 
     $result = curl_exec($curl);

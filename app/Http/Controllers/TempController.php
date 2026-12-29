@@ -441,20 +441,131 @@ class TempController extends Controller
 
     public function rewardGen()
     {
-        \App\Console\Commands\RewardGen::processRewards();
+        $definitions = [
+            ['level' => 1, 'name' => 'Beginner', 'matching_req' => 1000, 'reward' => 50],
+            ['level' => 2, 'name' => 'Star', 'matching_req' => 2500, 'reward' => 100],
+            ['level' => 3, 'name' => 'Iron', 'matching_req' => 5000, 'reward' => 200],
+            ['level' => 4, 'name' => 'Bronze', 'matching_req' => 10000, 'reward' => 500],
+            ['level' => 5, 'name' => 'Copper', 'matching_req' => 25000, 'reward' => 1000],
+            ['level' => 6, 'name' => 'Silver', 'matching_req' => 50000, 'reward' => 2000],
+            ['level' => 7, 'name' => 'Gold', 'matching_req' => 100000, 'reward' => 5000],
+            ['level' => 8, 'name' => 'Platinum', 'matching_req' => 250000, 'reward' => 10000],
+            ['level' => 9, 'name' => 'Titanium', 'matching_req' => 500000, 'reward' => 20000],
+            ['level' => 10, 'name' => 'Diamond', 'matching_req' => 1000000, 'reward' => 50000],
+            ['level' => 11, 'name' => 'Solitaire', 'matching_req' => 2500000, 'reward' => 100000],
+            ['level' => 12, 'name' => 'Immortal', 'matching_req' => 5000000, 'reward' => 200000],
+            ['level' => 13, 'name' => 'Emperor', 'matching_req' => 10000000, 'reward' => 300000],
+        ];
+
+        $cumulative = 0;
+        foreach ($definitions as &$tier) {
+            $cumulative += $tier['matching_req'];
+            $tier['cumulative_req'] = $cumulative;
+        }
+        unset($tier);
+
+        $awardedCount = 0;
+
+        foreach ($definitions as $tier) {
+            $level = (int) $tier['level'];
+            $cumulativeReq = (float) $tier['cumulative_req'];
+            $rewardAmount = (float) $tier['reward'];
+
+            $members = MemberDetail::where('status', 'Active')
+                ->where('reward_status', $level - 1)
+                ->where('left_amount', '>=', $cumulativeReq)
+                ->where('right_amount', '>=', $cumulativeReq)
+                ->get();
+
+            foreach ($members as $member) {
+                $didAward = DB::transaction(function () use ($member, $level, $cumulativeReq, $rewardAmount, $tier): bool {
+                    $lockedMember = MemberDetail::whereKey($member->id)->lockForUpdate()->first();
+
+                    if (
+                        !$lockedMember
+                        || $lockedMember->status !== 'Active'
+                        || (int) $lockedMember->reward_status !== ($level - 1)
+                        || (float) $lockedMember->left_amount < $cumulativeReq
+                        || (float) $lockedMember->right_amount < $cumulativeReq
+                    ) {
+                        return false;
+                    }
+
+                    $memberid = $lockedMember->memberid;
+                    $masterid = $lockedMember->masterid;
+
+                    if (RewardIncome::where('memberid', $memberid)->where('reward_status', $level)->exists()) {
+                        return false;
+                    }
+
+                    $capping = capping($memberid);
+                    $achieved = Income3xachieved($memberid);
+                    $balance = $capping - $achieved;
+                    $amount = $balance <= $rewardAmount ? $balance : $rewardAmount;
+
+                    if ($amount <= 0) {
+                        return false;
+                    }
+
+                    // Slave ID ka reward_status update
+                    $lockedMember->reward_status = $level;
+                    $lockedMember->rank = $tier['name'];
+                    $lockedMember->save();
+
+                    // Reward Income entry
+                    $inc = new RewardIncome();
+                    $inc->memberid = $memberid;
+                    $inc->masterid = $masterid;
+                    $inc->rank = $tier['name'];
+                    $inc->amount = $amount;
+                    $inc->reward_status = $level;
+                    $inc->team_biz = min((float) $lockedMember->left_amount, (float) $lockedMember->right_amount);
+                    $inc->status = 'Paid';
+                    $inc->type = 'Reward';
+                    $inc->save();
+
+                    // Master ID find
+                    $master = MemberDetail::where('memberid', $lockedMember->masterid)
+                        ->lockForUpdate()
+                        ->first();
+
+                    // Master wallet mein Reward Income add
+                    if ($amount > 0 && $master) {
+                        $walletBefore = (float) $master->wallet;
+                        $master->wallet = $walletBefore + $amount;
+                        $master->save();
+
+                        walletTransfer(
+                            $master->memberid,
+                            $amount,
+                            'credit',
+                            $walletBefore,
+                            'Reward Income',
+                            'Reward Income has been transferred into Master wallet from Slave ID ' . $memberid
+                        );
+                    }
+
+                    return true;
+                });
+
+                if ($didAward) {
+                    $awardedCount++;
+                }
+            }
+        }
+
+        return $awardedCount;
     }
 
-    private function monthlyCTO()
+    private function dailyCTO()
     {
-        $start = date('Y-m-01 00:00:00', strtotime('last Month'));
-        $last = date('Y-m-t 23:59:59', strtotime('last Month'));
-        $count = PackageDetail::whereBetween('created_at', [$start, $last])->count();
+        $count = PackageDetail::whereDate('created_at', date('Y-m-d', strtotime('-1 day')))->count();
         return $count * 2;
     }
 
     public function daoIncomeDis()
     {
-        $cto = $this->monthlyCTO();
+        $cto = $this->dailyCTO();
         $members = MemberDetail::where([['status', 'Active'], ['dao_status', 1]])->get();
         $membersCount = count($members);
 
@@ -470,11 +581,11 @@ class TempController extends Controller
             $memberid = $value->memberid;
             $masterid = $value->masterid;
 
-            // Monthly duplicate payout guard
+            // Daily duplicate payout guard
             $alreadyPaid = DaoIncome::where('memberid', $memberid)
-                ->whereYear('created_at', $now->year)
-                ->whereMonth('created_at', $now->month)
+                ->whereDate('created_at', date('Y-m-d'))
                 ->exists();
+
             if ($alreadyPaid) {
                 continue;
             }

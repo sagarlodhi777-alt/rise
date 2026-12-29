@@ -36,11 +36,11 @@ class WithdrawalController extends Controller
                 'memberid' => $memberid,
             ];
             $user['to'] = $email;
-            // Mail::send('member.mails.withdrawal-mail', $mailData, function ($message) use ($user) {
+            Mail::send('member.mails.withdrawal-mail', $mailData, function ($message) use ($user) {
 
-            //     $message->to($user['to']);
-            //     $message->subject('Lyra Arbitrage Member Withdrawal OTP');
-            // });
+                $message->to($user['to']);
+                $message->subject('Rise With Reason Member Withdrawal OTP');
+            });
         }
 
         session()->flash('OtpMsg', 'Your OTP has been sent to registered email');

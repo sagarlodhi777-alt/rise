@@ -7,6 +7,108 @@
         <link rel="stylesheet" href="{{ asset('adm_assets/assets/plugins/owl.carousel/dist/assets/owl.carousel.min.css') }}">
         <link rel="stylesheet" href="{{ asset('adm_assets/assets/plugins/owl.carousel/dist/assets/owl.theme.default.min.css') }}">
         <link rel="stylesheet" href="{{ asset('adm_assets/assets/plugins/chartist/dist/chartist.min.css') }}">
+        <style>
+            @keyframes adminCardFadeUp {
+                0% {
+                    opacity: 0;
+                    transform: translateY(14px);
+                }
+                100% {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .container-fluid .card,
+            .container-fluid .widget {
+                border-radius: 16px !important;
+                border: 1px solid rgba(15, 23, 42, 0.08) !important;
+                box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07) !important;
+                transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease !important;
+                animation: adminCardFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+                overflow: hidden;
+            }
+
+            .container-fluid .card:hover,
+            .container-fluid .widget:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 18px 36px rgba(15, 23, 42, 0.13) !important;
+            }
+
+            .container-fluid .card.card-red {
+                background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%) !important;
+                border: none !important;
+            }
+
+            .container-fluid .card.card-blue {
+                background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%) !important;
+                border: none !important;
+            }
+
+            .container-fluid .card.card-green {
+                background: linear-gradient(135deg, #10b981 0%, #047857 100%) !important;
+                border: none !important;
+            }
+
+            .container-fluid .card.card-yellow {
+                background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+                border: none !important;
+            }
+
+            .container-fluid .card.card-red h4,
+            .container-fluid .card.card-blue h4,
+            .container-fluid .card.card-green h4,
+            .container-fluid .card.card-yellow h4 {
+                font-size: 1.65rem;
+                font-weight: 800;
+                letter-spacing: -0.02em;
+            }
+
+            .container-fluid .widget .widget-body {
+                padding: 20px 22px !important;
+            }
+
+            .container-fluid .widget h6 {
+                font-size: 0.82rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+                color: #64748b;
+                margin-bottom: 10px;
+            }
+
+            .container-fluid .widget .state h4 {
+                font-size: 1.35rem;
+                font-weight: 800;
+                color: #0f172a;
+                margin: 0;
+            }
+
+            .container-fluid .widget .icon {
+                width: 46px;
+                height: 46px;
+                border-radius: 12px;
+                background: rgba(59, 130, 246, 0.1);
+                color: #2563eb;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.25rem;
+                transition: transform 0.25s ease;
+            }
+
+            .container-fluid .widget:hover .icon {
+                transform: scale(1.08);
+            }
+
+            .text-indigo {
+                color: #6366f1 !important;
+            }
+
+            .bg-indigo {
+                background-color: #6366f1 !important;
+            }
+        </style>
     @endpush
         <div class="container-fluid">
             <div class="row">
@@ -21,7 +123,7 @@
                                     <p class="mb-0">Total Members</p>
                                 </div>
                                 <div class="col-4 text-right">
-                                    <i class="ik ik-shopping-cart f-30"></i>
+                                    <i class="ik ik-users f-30"></i>
                                 </div>
                             </div>
                             <div id="Widget-line-chart1" class="chart-line chart-shadow"></div>
@@ -37,7 +139,7 @@
                                     <p class="mb-0">Total Active </p>
                                 </div>
                                 <div class="col-4 text-right">
-                                    <i class="ik ik-shopping-cart f-30"></i>
+                                    <i class="ik ik-user-check f-30"></i>
                                 </div>
                             </div>
                             <div id="Widget-line-chart2" class="chart-line chart-shadow"></div>
@@ -53,7 +155,7 @@
                                     <p class="mb-0">Total Inactive </p>
                                 </div>
                                 <div class="col-4 text-right">
-                                    <i class="fas fa-cube f-30"></i>
+                                    <i class="ik ik-user-minus f-30"></i>
                                 </div>
                             </div>
                             <div id="Widget-line-chart3" class="chart-line chart-shadow"></div>
@@ -69,7 +171,7 @@
                                     <p class="mb-0">Total Blocked</p>
                                 </div>
                                 <div class="col-3 text-right">
-                                    <i class="fas fa-cube f-30"></i>
+                                    <i class="ik ik-user-x f-30"></i>
                                 </div>
                             </div>
                             <div id="Widget-line-chart4" class="chart-line chart-shadow"></div>
@@ -87,7 +189,7 @@
                                     <h4>${{ number_format(todaysWithdrawal(), 2) }}</h4>
                                 </div>
                                 <div class="icon">
-                                    <i class="ik ik-mail"></i>
+                                    <i class="ik ik-arrow-up-right"></i>
                                 </div>
                             </div>
                         </div>
@@ -102,7 +204,7 @@
                                     <h4>${{ number_format(totalWithdrawal(), 2) }}</h4>
                                 </div>
                                 <div class="icon">
-                                    <i class="ik ik-zap"></i>
+                                    <i class="fas fa-hand-holding-usd"></i>
                                 </div>
                             </div>
                         </div>
@@ -118,7 +220,7 @@
                                     <h4>${{ number_format(todaysFundImported(), 2) }}</h4>
                                 </div>
                                 <div class="icon">
-                                    <i class="ik ik-zap"></i>
+                                    <i class="ik ik-download"></i>
                                 </div>
                             </div>
                         </div>
@@ -134,7 +236,7 @@
                                     <h4>${{ number_format(totalFundImported(), 2) }}</h4>
                                 </div>
                                 <div class="icon">
-                                    <i class="ik ik-zap"></i>
+                                    <i class="fas fa-coins"></i>
                                 </div>
                             </div>
                         </div>
@@ -150,7 +252,7 @@
                                     <h4>${{ number_format(totalinWallet(), 2) }}</h4>
                                 </div>
                                 <div class="icon">
-                                    <i class="ik ik-award"></i>
+                                    <i class="fas fa-wallet"></i>
                                 </div>
                             </div>
                             <small class="text-small mt-10 d-block">Total In Wallet Balance</small>
@@ -170,7 +272,7 @@
                                     <h4>${{ number_format(totalinFundWallet(), 2) }}</h4>
                                 </div>
                                 <div class="icon">
-                                    <i class="ik ik-thumbs-up"></i>
+                                    <i class="fas fa-piggy-bank"></i>
                                 </div>
                             </div>
                             <small class="text-small mt-10 d-block">Total In Deposit Wallet Balance</small>
@@ -219,10 +321,10 @@
                             'title' => 'DAO Income',
                             'subtitle' => 'Total DAO Income',
                             'value' => (float) totalDaoInc(),
-                            'accent' => '#17a2b8',
-                            'text_class' => 'text-info',
-                            'bar_class' => 'bg-info',
-                            'icon' => 'ik ik-layers',
+                            'accent' => '#f59e0b',
+                            'text_class' => 'text-warning',
+                            'bar_class' => 'bg-warning',
+                            'icon' => 'ik ik-award',
                             'is_total' => false,
                         ],
                         [
@@ -249,9 +351,9 @@
                             'title' => 'Level Income',
                             'subtitle' => 'Total Level Income',
                             'value' => (float) totalLevelInc(),
-                            'accent' => '#3ec5d6',
-                            'text_class' => 'text-aqua',
-                            'bar_class' => 'bg-aqua',
+                            'accent' => '#6366f1',
+                            'text_class' => 'text-indigo',
+                            'bar_class' => 'bg-indigo',
                             'icon' => 'ik ik-layers',
                             'is_total' => false,
                         ],

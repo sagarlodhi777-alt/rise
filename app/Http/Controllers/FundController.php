@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\FundRequest;
 use App\Models\ImportFund;
+
 use App\Models\MemberDetail;
 use App\Models\NowpaymentsPayment;
 use App\Models\PaymentData;
@@ -73,7 +74,7 @@ class FundController extends Controller
 
         $headers = array();
         $headers[] = "Content-Type: application/json";
-        $headers[] = "x-api-key: X4HRFC2-86Q41FN-HPYYPQM-Z340BJD";
+        $headers[] = "x-api-key: GBBW9FR-KYNMZHW-P9ZQT3P-CQ3J0N4";
         curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
 
         $result = curl_exec($ch);
@@ -108,7 +109,7 @@ class FundController extends Controller
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
             CURLOPT_CUSTOMREQUEST => 'GET',
             CURLOPT_HTTPHEADER => array(
-                'x-api-key: X4HRFC2-86Q41FN-HPYYPQM-Z340BJD',
+                'x-api-key: GBBW9FR-KYNMZHW-P9ZQT3P-CQ3J0N4',
                 'Authorization: Bearer ' . $jwt . ''
             ),
         ));
@@ -142,7 +143,7 @@ class FundController extends Controller
         $var = NowpaymentsPayment::where([['order_id', $orderid], ['status', 'WAITING']])->first();
         if (!$var) {
             session()->flash('failedMsg', 'Invalid OrderId Passed');
-            return redirect('member/fund/add-fund');
+            return redirect('member/fund/import-fund');
         }
         $var->status = strtoupper($status);
         $var->payment_id = $payment_id;
@@ -168,7 +169,7 @@ class FundController extends Controller
         $varimp->save();
 
         session()->flash('successMsg', 'Amount has been imported into wallet successfully');
-        return redirect('member/fund/add-fund');
+        return redirect('member/fund/import-fund');
     }
 
     public function payCancel($memberid)
@@ -280,7 +281,7 @@ class FundController extends Controller
     {
         $memberid = session('MEMBER_ID');
         $result['data'] = MemberDetail::where('memberid', $memberid)->first();
-        $result['addfundData'] = FundRequest::where('memberid', $memberid)->orderBy('created_at', 'desc')->get();
+        $result['addfundData'] = ImportFund::where([['memberid', $memberid],['added_by', 'User']])->orderBy('created_at', 'desc')->get();
         return view('member.fund.import-fund-history')->with($result);
     }
     

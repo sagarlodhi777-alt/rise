@@ -130,28 +130,28 @@ function Income3xachieved($memberid)
             $binary = BinaryIncome::where([
                 ['masterid', $masterid],
                 ['status', 'Paid'],
-                ['created_at', '>=', $date]
-            ])->sum('amount');
+            ])->when($date, fn ($q) => $q->where('created_at', '>=', $date))
+                ->sum('amount');
             $level = LevelIncome::where([
                 ['masterid', $masterid],
                 ['status', 'Paid'],
-                ['created_at', '>=', $date]
-            ])->sum('amount');
+            ])->when($date, fn ($q) => $q->where('created_at', '>=', $date))
+                ->sum('amount');
             $Reward = RewardIncome::where([
                 ['masterid', $masterid],
                 ['status', 'Paid'],
-                ['created_at', '>=', $date]
-            ])->sum('amount');
+            ])->when($date, fn ($q) => $q->where('created_at', '>=', $date))
+                ->sum('amount');
             $dao = DaoIncome::where([
                 ['masterid', $masterid],
                 ['status', 'Paid'],
-                ['created_at', '>=', $date]
-            ])->sum('amount');
+            ])->when($date, fn ($q) => $q->where('created_at', '>=', $date))
+                ->sum('amount');
             $Recovery = RecoveryIncome::where([
                 ['masterid', $masterid],
                 ['status', 'Paid'],
-                ['created_at', '>=', $date]
-            ])->sum('amount');
+            ])->when($date, fn ($q) => $q->where('created_at', '>=', $date))
+                ->sum('amount');
 
             return $binary + $level + $Reward + $dao + $Recovery;
         }

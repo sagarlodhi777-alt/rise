@@ -80,6 +80,7 @@ class MemberDetailController extends Controller
         if ($var) {
             session()->put('address', $address);
             session()->put('MEMBER_ID', $var->memberid);
+            session()->put('show_popup_modal', true);
             return response()->json([
                 'code' => 1,
             ]);
@@ -145,7 +146,7 @@ class MemberDetailController extends Controller
         $password = $request->post('password');
         $var->password = Hash::make($password);
         $txnpass = rand(100000, 999999);
-        $var->p2p_wallet = 100000;
+        // $var->p2p_wallet = 1000;
         $var->txn_password = Hash::make($txnpass);
         $var->country = $request->post('country');
         $var->save();
@@ -171,11 +172,11 @@ class MemberDetailController extends Controller
                 'txn_password' => $txnpass
             ];
             $user['to'] = $email;
-            // Mail::send('member.mails.mail', $mailData, function ($message) use ($user) {
+            Mail::send('member.mails.mail', $mailData, function ($message) use ($user) {
 
-            //     $message->to($user['to']);
-            //     $message->subject('Rise With Reason Member Login Credentials');
-            // });
+                $message->to($user['to']);
+                $message->subject('Rise With Reason Member Login Credentials');
+            });
         }
         $request->session()->put('name', $request->post('name'));
         $request->session()->put('position', $request->post('position'));
@@ -224,7 +225,8 @@ class MemberDetailController extends Controller
         $popupTitle = Setting::get('dashboard_popup_title', '');
         $popupLink = Setting::get('dashboard_popup_link', '');
 
-        $result['popupImage'] = ($popupStatus == '1' && !empty($popupImage) && file_exists(public_path('uploads/' . $popupImage))) ? $popupImage : null;
+        $showPopup = (bool) $request->session()->pull('show_popup_modal', false);
+        $result['popupImage'] = ($showPopup && $popupStatus == '1' && !empty($popupImage) && file_exists(public_path('uploads/' . $popupImage))) ? $popupImage : null;
         $result['popupTitle'] = $popupTitle;
         $result['popupLink'] = $popupLink;
 
@@ -538,20 +540,20 @@ class MemberDetailController extends Controller
             $data->password = Hash::make($password);
             $data->save();
 
-            // if ($email != '') {
-            //     $mailData = [
-            //         'name' => $name,
-            //         'email' => $email,
-            //         'memberid' => $memberid,
-            //         'password' => $password
-            //     ];
-            //     $user['to'] = $email;
-            //     Mail::send('member.mails.forget-password-mail', $mailData, function ($message) use ($user) {
+            if ($email != '') {
+                $mailData = [
+                    'name' => $name,
+                    'email' => $email,
+                    'memberid' => $memberid,
+                    'password' => $password
+                ];
+                $user['to'] = $email;
+                Mail::send('member.mails.forget-password-mail', $mailData, function ($message) use ($user) {
 
-            //         $message->to($user['to']);
-            //         $message->subject('Rise With Reason Member Account Password');
-            //     });
-            // }
+                    $message->to($user['to']);
+                    $message->subject('Rise With Reason Member Account Password');
+                });
+            }
             session()->flash('succMsg', 'Your Account Password has been sent to your registered email.');
             return redirect()->back();
         } else {
@@ -637,11 +639,11 @@ class MemberDetailController extends Controller
                 'txn_password' => $txnpass
             ];
             $user['to'] = $email;
-            // Mail::send('member.mails.mail', $mailData, function ($message) use ($user) {
+            Mail::send('member.mails.mail', $mailData, function ($message) use ($user) {
 
-            //     $message->to($user['to']);
-            //     $message->subject('Rise With Reason Member Login Credentials');
-            // });
+                $message->to($user['to']);
+                $message->subject('Rise With Reason Member Login Credentials');
+            });
         }
         $request->session()->put('name', $request->post('name'));
         $request->session()->put('memberid', $userid);

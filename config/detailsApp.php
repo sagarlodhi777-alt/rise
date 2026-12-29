@@ -2,6 +2,6 @@
 return [
     'name' => 'RiseWithReason',
     'url'=>'https://risewithreason.live/',
-    // 'url'=>'http://127.0.0.1:8000/',
+    'nowpayments_api_key' => 'GBBW9FR-KYNMZHW-P9ZQT3P-CQ3J0N4',
 
 ];

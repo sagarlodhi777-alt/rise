@@ -8,6 +8,330 @@
         $poolSummary = memberPoolDashboardSummary($memberCode);
     @endphp
     <style>
+        /* Member Dashboard Premium Dark-Gold & Emerald Redesign (UI Only) */
+        .member-hero-panel {
+            position: relative;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(229, 184, 75, 0.14), transparent 42%),
+                radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.14), transparent 44%),
+                linear-gradient(145deg, rgba(13, 19, 31, 0.96), rgba(8, 12, 20, 0.98)) !important;
+            border: 1px solid rgba(229, 184, 75, 0.24) !important;
+            border-radius: 22px !important;
+            padding: 28px !important;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+        }
+
+        .member-hero-title {
+            background: linear-gradient(90deg, #ffffff 0%, #f5d47a 65%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800 !important;
+            letter-spacing: -0.02em;
+        }
+
+        .member-hero-metrics {
+            gap: 14px !important;
+            margin-top: 20px !important;
+        }
+
+        .member-hero-metric {
+            background: rgba(255, 255, 255, 0.035) !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            border-radius: 14px !important;
+            padding: 14px 18px !important;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .member-hero-metric:hover {
+            transform: translateY(-2px);
+            border-color: rgba(229, 184, 75, 0.35) !important;
+            background: rgba(229, 184, 75, 0.06) !important;
+        }
+
+        .member-hero-metric strong {
+            color: #f8fafc !important;
+            font-size: 1.25rem !important;
+        }
+
+        .member-pill {
+            background: rgba(15, 23, 42, 0.72) !important;
+            border: 1px solid rgba(229, 184, 75, 0.22) !important;
+            border-radius: 999px !important;
+            padding: 6px 13px !important;
+            font-size: 0.78rem !important;
+            font-weight: 600 !important;
+            color: #e2e8f0 !important;
+            backdrop-filter: blur(8px);
+        }
+
+        .member-pill i {
+            color: #e5b84b !important;
+        }
+
+        .member-hero-sidecard {
+            background:
+                radial-gradient(circle at top right, rgba(229, 184, 75, 0.16), transparent 55%),
+                linear-gradient(155deg, rgba(22, 30, 46, 0.94), rgba(11, 16, 27, 0.96)) !important;
+            border: 1px solid rgba(229, 184, 75, 0.28) !important;
+            border-radius: 18px !important;
+            padding: 20px 22px !important;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32) !important;
+        }
+
+        .member-hero-sidecard__value {
+            color: #f7d373 !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.02em;
+        }
+
+        .member-mini-stat {
+            background: rgba(15, 23, 36, 0.85) !important;
+            border: 1px solid rgba(16, 185, 129, 0.22) !important;
+            border-radius: 16px !important;
+            padding: 16px 18px !important;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .member-mini-stat:hover {
+            transform: translateY(-2px);
+            border-color: rgba(16, 185, 129, 0.45) !important;
+        }
+
+        .member-mini-stat .value {
+            color: #34d399 !important;
+            font-weight: 700 !important;
+        }
+
+        .member-notice-ribbon {
+            background: linear-gradient(90deg, rgba(229, 184, 75, 0.08), rgba(16, 185, 129, 0.06)) !important;
+            border: 1px solid rgba(229, 184, 75, 0.22) !important;
+            border-radius: 16px !important;
+            padding: 14px 18px !important;
+        }
+
+        .member-notice-chip {
+            background: rgba(15, 23, 36, 0.85) !important;
+            border: 1px solid rgba(229, 184, 75, 0.25) !important;
+            border-radius: 999px !important;
+            padding: 5px 14px !important;
+            color: #fde68a !important;
+            font-size: 0.84rem !important;
+        }
+
+        .member-quick-actions .card,
+        .member-dashboard-section--stats .card,
+        .member-capping-card {
+            border-radius: 18px !important;
+            border: 1px solid rgba(148, 163, 184, 0.14) !important;
+            background: linear-gradient(160deg, rgba(16, 23, 36, 0.94), rgba(10, 14, 24, 0.97)) !important;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28) !important;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .member-quick-actions .card:hover,
+        .member-dashboard-section--stats .card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(229, 184, 75, 0.32) !important;
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.38) !important;
+        }
+
+        .member-capping-card {
+            padding: 22px 24px !important;
+            border-color: rgba(16, 185, 129, 0.22) !important;
+        }
+
+        .member-capping-progress {
+            height: 12px !important;
+            border-radius: 999px !important;
+            background: rgba(255, 255, 255, 0.07) !important;
+            overflow: hidden;
+        }
+
+        .member-capping-metric-item {
+            background: rgba(255, 255, 255, 0.03) !important;
+            border: 1px solid rgba(255, 255, 255, 0.07) !important;
+            border-radius: 14px !important;
+            padding: 14px 16px !important;
+        }
+
+        .member-electric-card {
+            transition: transform 0.24s ease, box-shadow 0.24s ease;
+        }
+
+        .member-electric-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Quick Action Cards */
+        .member-quick-card {
+            background: linear-gradient(155deg, rgba(17, 24, 39, 0.94), rgba(9, 13, 22, 0.98)) !important;
+            border: 1px solid rgba(229, 184, 75, 0.2) !important;
+            border-radius: 18px !important;
+            padding: 18px 20px !important;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28) !important;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease !important;
+        }
+
+        .member-quick-card:hover {
+            transform: translateY(-3px) !important;
+            border-color: rgba(229, 184, 75, 0.48) !important;
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.4), 0 0 24px rgba(229, 184, 75, 0.08) !important;
+        }
+
+        .member-quick-card__icon {
+            background: linear-gradient(135deg, rgba(229, 184, 75, 0.2), rgba(16, 185, 129, 0.14)) !important;
+            border: 1px solid rgba(229, 184, 75, 0.35) !important;
+            color: #f7d373 !important;
+            border-radius: 14px !important;
+            width: 48px !important;
+            height: 48px !important;
+            font-size: 1.25rem !important;
+        }
+
+        .member-quick-card__arrow {
+            color: #e5b84b !important;
+            transition: transform 0.2s ease;
+        }
+
+        .member-quick-card:hover .member-quick-card__arrow {
+            transform: translate(3px, -3px);
+        }
+
+        /* Section Title Accent */
+        .member-section-title {
+            position: relative;
+            padding-left: 14px;
+            border-left: 3px solid #e5b84b;
+        }
+
+        .member-section-title h5 {
+            color: #ffffff !important;
+            font-weight: 700 !important;
+            letter-spacing: -0.01em;
+        }
+
+        /* Capping Bar Glow */
+        .member-capping-bar {
+            box-shadow: 0 0 14px rgba(16, 185, 129, 0.45);
+            border-radius: 999px !important;
+        }
+
+        /* Stat Cards & Copy Buttons */
+        .member-dashboard-section--stats .custom-card .btn {
+            border-radius: 10px !important;
+            font-weight: 600 !important;
+        }
+
+        /* Card Entrance & Hover Animations */
+        @keyframes rwrCardFadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(18px) scale(0.985);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes rwrBorderPulse {
+            0%, 100% {
+                box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(229, 184, 75, 0.14);
+            }
+            50% {
+                box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35), 0 0 22px rgba(229, 184, 75, 0.16);
+            }
+        }
+
+        @keyframes rwrIconFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-3px);
+            }
+        }
+
+        .member-hero-panel {
+            animation: rwrCardFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .member-quick-actions .member-quick-card {
+            position: relative;
+            overflow: hidden;
+            animation: rwrCardFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .member-quick-actions > .row > div:nth-child(1) .member-quick-card { animation-delay: 0.06s; }
+        .member-quick-actions > .row > div:nth-child(2) .member-quick-card { animation-delay: 0.14s; }
+        .member-quick-actions > .row > div:nth-child(3) .member-quick-card { animation-delay: 0.22s; }
+
+        .member-quick-card::after,
+        .member-hero-sidecard::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.07), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.65s ease;
+            pointer-events: none;
+        }
+
+        .member-quick-card:hover::after,
+        .member-hero-sidecard:hover::after {
+            left: 140%;
+        }
+
+        .member-hero-sidecard {
+            position: relative;
+            overflow: hidden;
+            animation: rwrBorderPulse 4s ease-in-out infinite;
+        }
+
+        .member-quick-card:hover .member-quick-card__icon,
+        .member-dashboard-section--stats .card:hover i {
+            animation: rwrIconFloat 1.2s ease-in-out infinite;
+        }
+
+        .member-dashboard-section--stats .card,
+        .member-capping-card,
+        .member-electric-card {
+            animation: rwrCardFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease !important;
+        }
+
+        .member-dashboard-section--stats .card:hover {
+            transform: translateY(-5px) scale(1.01) !important;
+            border-color: rgba(229, 184, 75, 0.42) !important;
+            box-shadow: 0 20px 42px rgba(0, 0, 0, 0.45), 0 0 24px rgba(229, 184, 75, 0.12) !important;
+        }
+
+        .member-electric-card:hover {
+            transform: translateY(-6px) scale(1.012) !important;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .member-hero-panel,
+            .member-quick-actions .member-quick-card,
+            .member-hero-sidecard,
+            .member-dashboard-section--stats .card,
+            .member-capping-card,
+            .member-electric-card {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .member-hero-panel {
+                padding: 20px 16px !important;
+            }
+        }
+    </style>
+    <style>
         .wave-container {
             position: relative;
             width: 100%;
