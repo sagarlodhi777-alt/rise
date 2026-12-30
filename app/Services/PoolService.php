@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\MemberDetail;
 use App\Models\PoolMember;
+use App\Models\SingleLegIncome;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use RuntimeException;
@@ -262,5 +263,109 @@ class PoolService
         }
 
         DB::table('global_single_leg_incomes')->insert($row);
+    }
+
+    /**
+     * Distribute Single Leg Income for a pool (V1=5, V2=4, V3=3, V4=2)
+     * strictly based on FIFO Pool Matrix qualification in pool_members.
+     */
+    public function distributeSingleLegPoolIncome(string $poolCode): int
+    {
+        $poolMap = [
+            'V1' => ['rank_from' => 0, 'pool_label' => 'Pool 1', 'amount' => 10, 'required' => 5, 'is_v4' => false],
+            'V2' => ['rank_from' => 1, 'pool_label' => 'Pool 2', 'amount' => 20, 'required' => 4, 'is_v4' => false],
+            'V3' => ['rank_from' => 2, 'pool_label' => 'Pool 3', 'amount' => 30, 'required' => 3, 'is_v4' => false],
+            'V4' => ['rank_from' => 3, 'pool_label' => 'Pool 4', 'amount' => 50, 'required' => 2, 'is_v4' => true],
+        ];
+
+        if (!isset($poolMap[$poolCode]) || !Schema::hasTable('pool_members')) {
+            return 0;
+        }
+
+        $cfg = $poolMap[$poolCode];
+        $paidCount = 0;
+
+        $members = MemberDetail::where([
+            ['status', 'Active'],
+            ['rank_status', $cfg['rank_from']],
+        ])->get();
+
+        foreach ($members as $value) {
+            $memberid = $value->memberid;
+
+            $poolEntry = PoolMember::where('pool_code', $poolCode)
+                ->where('memberid', $memberid)
+                ->where('status', 'Qualified')
+                ->where('filled_slots', '>=', $cfg['required'])
+                ->orderBy('id')
+                ->first();
+
+            if (!$poolEntry) {
+                continue;
+            }
+
+            $paid = DB::transaction(function () use ($value, $memberid, $poolEntry, $cfg) {
+                $lockedMember = MemberDetail::where('id', $value->id)->lockForUpdate()->first();
+                if (!$lockedMember || (int) $lockedMember->rank_status !== $cfg['rank_from']) {
+                    return false;
+                }
+
+                $alreadyPaid = SingleLegIncome::where('memberid', $memberid)
+                    ->where('pool', $cfg['pool_label'])
+                    ->where('status', 'Paid')
+                    ->exists();
+
+                if ($alreadyPaid) {
+                    return false;
+                }
+
+                $amount = $cfg['amount'];
+
+                $insert = new SingleLegIncome();
+                $insert->memberid = $memberid;
+                $insert->masterid = $lockedMember->masterid;
+                $insert->team = (int) $poolEntry->filled_slots;
+                $insert->amount = $amount;
+                $insert->status = 'Paid';
+                $insert->level_status = 0;
+                $insert->pool = $cfg['pool_label'];
+                $insert->save();
+
+                $lockedMember->rank_status = (int) $lockedMember->rank_status + 1;
+                $lockedMember->save();
+
+                $master = MemberDetail::where('memberid', $lockedMember->masterid)->lockForUpdate()->first();
+                if ($amount > 0 && $master) {
+                    $wallet = $master->wallet;
+                    $master->wallet += $amount;
+                    $master->save();
+
+                    walletTransfer(
+                        $master->memberid,
+                        $amount,
+                        'debit',
+                        $wallet,
+                        'Single Leg Income',
+                        'Single Leg Income Amount Added into Master Wallet from Slave ID ' . $memberid
+                    );
+
+                    if ($cfg['is_v4']) {
+                        if ($lockedMember->member_type == 'Master') {
+                            generateTwoSlaveIdsMaster($lockedMember, $memberid);
+                        } else {
+                            generateTwoSlaveIdsSlave($lockedMember, $memberid);
+                        }
+                    }
+                }
+
+                return true;
+            }, 5);
+
+            if ($paid) {
+                $paidCount++;
+            }
+        }
+
+        return $paidCount;
     }
 }

@@ -26,11 +26,11 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        
-        $schedule->command('app:single-leg-income-1')->everyFiveMinutes()->withoutOverlapping();
-        $schedule->command('app:single-leg-income-2')->everyFiveMinutes()->withoutOverlapping();
-        $schedule->command('app:single-leg-income-3')->everyFiveMinutes()->withoutOverlapping();
-        $schedule->command('app:single-leg-income-4')->everyFiveMinutes()->withoutOverlapping();
+
+        $schedule->command('app:single-leg-income-1')->everyTwoMinutes()->withoutOverlapping();
+        $schedule->command('app:single-leg-income-2')->everyTwoMinutes()->withoutOverlapping();
+        $schedule->command('app:single-leg-income-3')->everyTwoMinutes()->withoutOverlapping();
+        $schedule->command('app:single-leg-income-4')->everyTwoMinutes()->withoutOverlapping();
         $schedule->command('app:single-leg-level-income-dis')->everyFiveMinutes()->withoutOverlapping();
         $schedule->command('app:reward-gen')->everyFiveMinutes()->withoutOverlapping();
         $schedule->command('app:dao-recycle-ids')->everyMinute()->withoutOverlapping();

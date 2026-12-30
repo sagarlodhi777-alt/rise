@@ -211,7 +211,7 @@ class AdminController extends Controller
             'created_at'   => 'Joining Date',
             'activated_at' => 'Activation Date',
         ]);
-        $result['data'] = $filter['query']->orderby('created_at', 'desc')->get();
+        $result['data'] = $filter['query']->orderby('created_at', 'desc')->orderby('id', 'desc')->get();
         $result['filterData'] = $filter['filterData'];
         return view('admin.member-details')->with($result);
     }
@@ -422,7 +422,7 @@ class AdminController extends Controller
     {
         $query = MemberDetail::where('status', '!=', 'Temp');
         $filter = $this->applyAdminDateFilter($query, $request, 'created_at');
-        $result['data'] = $filter['query']->orderby('created_at', 'desc')->get();
+        $result['data'] = $filter['query']->orderby('created_at', 'desc')->orderby('id', 'desc')->get();
         $result['filterData'] = $filter['filterData'];
         return view('admin.account-control')->with($result);
     }
@@ -1153,7 +1153,7 @@ class AdminController extends Controller
     {
         $query = MemberDetail::where('status', 'Temp');
         $filter = $this->applyAdminDateFilter($query, $request, 'created_at');
-        $result['data'] = $filter['query']->orderby('created_at', 'desc')->get();
+        $result['data'] = $filter['query']->orderby('created_at', 'desc')->orderby('id', 'desc')->get();
         $result['filterData'] = $filter['filterData'];
         return view('admin.members.free-pin-account')->with($result);
     }
