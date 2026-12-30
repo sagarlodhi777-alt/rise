@@ -41,7 +41,7 @@
                                                     <th>{{ __('Member ID') }}</th>
                                                     <th>{{ __('Master ID') }}</th>
                                                     <th>{{ __('Members') }}</th>
-                                                    <th>{{ __('Monthly CTO') }}</th>
+                                                    <!-- <th>{{ __('Monthly CTO') }}</th> -->
                                                     <th>{{ __('Total Amount') }}</th>
                                                     <th>{{ __('Amount') }}</th>
                                                     <th>{{ __('Status') }}</th>
@@ -61,7 +61,7 @@
                                                         <td>{{ $list['memberid'] }}</td>
                                                         <td>{{ $list['masterid'] ?? '-' }}</td>
                                                         <td>{{ (int) ($list['members'] ?? 0) }}</td>
-                                                        <td>$ {{ number_format((float) ($list['monthly_cto'] ?? 0), 2) }}</td>
+                                                        <!-- <td>$ {{ number_format((float) ($list['monthly_cto'] ?? 0), 2) }}</td> -->
                                                         <td>$ {{ number_format((float) ($list['total_amount'] ?? 0), 2) }}</td>
                                                         <td>$ {{ number_format((float) ($list['amount'] ?? 0), 2) }}</td>
                                                         <td>

@@ -347,7 +347,7 @@ class TempController extends Controller
             return;
         }
 
-        $total_amount = ($cto / 100) * 5;
+        $total_amount = $cto;
         $perMemberAmount = $total_amount / $membersCount;
         $now = Carbon::now();
 
