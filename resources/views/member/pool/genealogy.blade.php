@@ -7,7 +7,8 @@
                 <div class="mb-3 mt-3">
                     <h5 class="fw-medium mb-0">Pool Genealogy ({{ $poolCode }} Pool)</h5>
                     <div class="text-muted fs-13 op-8 mb-3">
-                        Single-Leg FIFO Autopool — {{ $poolConfig['required'] }} IDs fill under each position to earn ${{ number_format($poolConfig['reward'], 0) }}
+                        Single-Leg FIFO Autopool — {{ $poolConfig['required'] }} IDs fill under each position to earn
+                        ${{ number_format($poolConfig['reward'], 0) }}
                     </div>
                 </div>
 
@@ -77,7 +78,8 @@
                                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
                                     <div class="d-flex flex-wrap align-items-center gap-2">
                                         <span class="small fw-semibold text-light">
-                                            <i class="fe fe-git-branch me-1"></i> IDs in {{ $poolCode }} ({{ $memberPositions->count() }}):
+                                            <i class="fe fe-git-branch me-1"></i> IDs in {{ $poolCode }}
+                                            ({{ $memberPositions->count() }}):
                                         </span>
                                         @foreach ($memberPositions as $pos)
                                             @php
@@ -95,7 +97,8 @@
                                     </div>
                                     <div class="small text-muted">
                                         @if (($rebirthStats['retopup_count'] ?? 0) > 0)
-                                            V4 Auto Re-topup: <strong>{{ $rebirthStats['retopup_count'] }} × $40</strong> ({{ $rebirthStats['rebirth_ids'] ?? 0 }} Rebirth IDs in V1)
+                                            V4 Auto Re-topup: <strong>{{ $rebirthStats['retopup_count'] }} × $40</strong>
+                                            ({{ $rebirthStats['rebirth_ids'] ?? 0 }} Rebirth IDs in V1)
                                         @endif
                                     </div>
                                 </div>
@@ -129,10 +132,10 @@
                                     <span class="lvl-num">Queue IDs Needed to Complete:</span>
                                     <strong>{{ $tree ? ($tree->status === 'Qualified' ? 'Completed' : ($queueIdsRequired . ' IDs')) : '-' }}</strong>
                                 </div>
-                                <div class="level-stat-pill">
-                                    <span>Total in {{ $poolCode }}:</span>
-                                    <strong>{{ $totalInPool ?? 0 }}</strong>
-                                </div>
+                                <!-- <div class="level-stat-pill">
+                                            <span>Total in {{ $poolCode }}:</span>
+                                            <strong>{{ $totalInPool ?? 0 }}</strong>
+                                        </div> -->
                                 <div class="level-stat-pill">
                                     <span>Rebirth IDs (V1):</span>
                                     <strong>{{ $rebirthStats['rebirth_ids'] ?? 0 }}</strong>

@@ -17,7 +17,7 @@ use RuntimeException;
  * - V1: 5 entries under an ID => $10, promotes to V2
  * - V2: 4 entries under an ID => $20, promotes to V3
  * - V3: 3 entries under an ID => $30, promotes to V4
- * - V4: 2 entries under an ID => $50, auto $40 Re-topup -> 2x $20 Rebirth IDs in V1
+ * - V4: 2 entries under an ID => $80, auto $40 Re-topup -> 2x $20 Rebirth IDs in V1
  */
 class PoolService
 {
@@ -29,7 +29,7 @@ class PoolService
         'V1' => ['required' => 5, 'reward' => 10.00, 'next' => 'V2', 'title' => 'V1 Pool'],
         'V2' => ['required' => 4, 'reward' => 20.00, 'next' => 'V3', 'title' => 'V2 Pool'],
         'V3' => ['required' => 3, 'reward' => 30.00, 'next' => 'V4', 'title' => 'V3 Pool'],
-        'V4' => ['required' => 2, 'reward' => 50.00, 'next' => null, 'title' => 'V4 Pool'],
+        'V4' => ['required' => 2, 'reward' => 80.00, 'next' => null, 'title' => 'V4 Pool'],
     ];
 
     /**
@@ -275,7 +275,7 @@ class PoolService
             'V1' => ['rank_from' => 0, 'pool_label' => 'Pool 1', 'amount' => 10, 'required' => 5, 'is_v4' => false],
             'V2' => ['rank_from' => 1, 'pool_label' => 'Pool 2', 'amount' => 20, 'required' => 4, 'is_v4' => false],
             'V3' => ['rank_from' => 2, 'pool_label' => 'Pool 3', 'amount' => 30, 'required' => 3, 'is_v4' => false],
-            'V4' => ['rank_from' => 3, 'pool_label' => 'Pool 4', 'amount' => 50, 'required' => 2, 'is_v4' => true],
+            'V4' => ['rank_from' => 3, 'pool_label' => 'Pool 4', 'amount' => 80, 'required' => 2, 'is_v4' => true],
         ];
 
         if (!isset($poolMap[$poolCode]) || !Schema::hasTable('pool_members')) {
